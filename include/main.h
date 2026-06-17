@@ -32,9 +32,6 @@ struct Context {
 	const sf::View& defView;
 	float deltaTime = 0.0f;
 
-	vec2f toScreen(vec2f v) const {
-		return vec2f(v.x, -v.y);
-	}
 
 };
 
@@ -67,7 +64,11 @@ public:
 			ctx.window.setView(ctx.view);
 		}
 	}
-
+	template<typename T>
+	rtl::vec<T, 2> toScreen(rtl::vec<T, 2> v) const {
+		return { v.x, -v.y };
+	}
+	double toSFAngle(double angle) { return -angle * 180.0 / M_PI; };
 
 	template <typename T, size_t N, typename F>
 	rtl::vec<T, N> RK4(rtl::vec<T, N> y, double dt, F f) {

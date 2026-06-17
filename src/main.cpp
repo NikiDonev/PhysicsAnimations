@@ -2,6 +2,7 @@
 #include <functional>
 #include "main.h"
 #include "pendulum.h"
+#include "doublePendulum.h"
 
 const float view_height = 800.0f;
 const float minH = 4.f;
@@ -36,9 +37,6 @@ int main() {
 	animations.push_back(std::make_unique<DoublePendulum>());
 	animations.push_back(std::make_unique<SpringMass>());
 		
-	vec2f v = { 4.f, 4.f };
-	std::cout<<rtl::length(v)<<std::endl;
-	float d = !v;
 
 	sf::Clock clock;
 	while (window.isOpen()){

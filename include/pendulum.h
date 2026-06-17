@@ -3,15 +3,15 @@
 
 class Pendulum : public Animation {
 public:
-	sf::CircleShape weight;
+	sf::CircleShape weight, origin;
 	sf::RectangleShape rod;
 	vec2f pos{};
 	float angle{}, vel{}, acc{};
-	float len{}, radius{}, width = 2 * cm, damping;
-	bool playing = true;
+	float len{}, radius{}, width = 2 * cm, damping{};
+	bool playing = true, dragging = false;
 
 
-	Pendulum();
+	Pendulum() : Animation("Pendulum") {}
 	void Init(Context& ctx) override;
 
 	void Update(Context& ctx) override;
@@ -25,15 +25,6 @@ public:
 
 
 
-
-
-
-
-class DoublePendulum : public Animation {
-public:
-	DoublePendulum() : Animation("Double Pendulum") {}
-	void Init(Context& ctx) override;
-};
 class SpringMass : public Animation {
 public:
 	SpringMass() : Animation("Spring Mass") {}

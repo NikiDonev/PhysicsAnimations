@@ -1,23 +1,25 @@
 #include "pendulum.h"
 
-Pendulum::Pendulum() : Animation("Pendulum") {}
 
 void Pendulum::Init (Context& ctx) {
-	len = 0.9 * m;
+	len = 0.8 * m;
 	radius = 9 * cm;
-	damping = 0.f;
+	damping = 0.1f;
 	weight.setRadius(radius);
-	weight.setFillColor(sf::Color::Blue);
+	weight.setFillColor(sf::Color(0x219ebcFF));
 	weight.setOrigin(radius, radius);
 	rod.setPosition({ 0.f, 0.f });
 	rod.setOrigin({ width / 2.f, 0.f });
 	rod.setSize({ width, len });
-	rod.setFillColor(sf::Color::Black);
+	rod.setFillColor(sf::Color(0x023047FF));
+	origin.setRadius(2 * cm);
+	origin.setFillColor(sf::Color(0x023047FF));
+	origin.setOrigin(2 * cm, 2 * cm);
 	Reset();
 }
 
 void Pendulum::Update (Context& ctx) {
-	if (!playing) return;
+	if (!playing || dragging) return;
 
 	float dt = ctx.deltaTime;
 
@@ -30,7 +32,7 @@ void Pendulum::Update (Context& ctx) {
 	angle = y.x;
 	vel = y.y;
 
-	acc = -g / len * sin(angle);
+	acc =- damping * vel -g / len * sin(angle);
 
 }
 
@@ -47,10 +49,10 @@ void Pendulum::Draw(Context& ctx) {
 	}
 	ImGui::SliderFloat("Velocity", &vel, -20, 20);
 	ImGui::SliderFloat("Acceleration", &acc, -20, 20);
-	if (ImGui::SliderFloat("Length", &len, 1 * cm, 2 * m)) {
+	if (ImGui::SliderFloat("Length", &len, 1 * cm, 2 * m, "%.2f m")) {
 		rod.setSize({ width, len });
 	}
-	if (ImGui::SliderFloat("Radius", &radius, 1 * cm, 2 * m)) {
+	if (ImGui::SliderFloat("Radius", &radius, 1 * cm, 2 * m, "%.2f m")) {
 		weight.setRadius(radius);
 		weight.setOrigin(radius, radius);
 	}
@@ -59,14 +61,33 @@ void Pendulum::Draw(Context& ctx) {
 
 
 	pos = len * vec2f{ sin(angle), -cos(angle)};
-	rod.setRotation(-angle * 180 / M_PI);
-	weight.setPosition(ctx.toScreen(pos));
+	rod.setRotation(toSFAngle(angle));
+	weight.setPosition(toScreen(pos));
 	ctx.window.draw(rod);
 	ctx.window.draw(weight);
+	ctx.window.draw(origin);
 }
 
 void Pendulum::HandleEvents(Context& ctx, sf::Event& event) {
 	Zoom(ctx, event, 1.1f);
+
+	if (event.type == sf::Event::KeyReleased && event.key.code == sf::Keyboard::Space) {
+		playing = !playing;
+	}
+
+	vec2f mousePos = ctx.window.mapPixelToCoords(sf::Mouse::getPosition(ctx.window));
+	bool mousePressed = sf::Mouse::isButtonPressed(sf::Mouse::Button::Left);
+	float distance = dist(mousePos, (vec2f)weight.getPosition());
+
+	if (!mousePressed) dragging = false;
+	else if (distance <= radius) dragging = true;
+	if (dragging) {
+		angle = atan2(mousePos.x, mousePos.y);
+		vel = 0;
+		acc = 0;
+	}
+		
+	
 }
 
 void Pendulum::Reset() {
