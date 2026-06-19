@@ -19,8 +19,9 @@ static constexpr float g = 9.8065f;
 enum Animations {
 	pendulum,
 	doublePendulum,
-	springMass,
+	springPendulum,
 	ropePendulum,
+	springMass,
 	menu,
 
 };

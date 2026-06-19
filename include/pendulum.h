@@ -24,12 +24,3 @@ public:
 };
 
 
-
-class SpringMass : public Animation {
-public:
-	SpringMass() : Animation("Spring Mass") {}
-	void Init(Context& ctx) override {
-
-		std::cout << "This is a spring mass" << std::endl;
-	}
-};

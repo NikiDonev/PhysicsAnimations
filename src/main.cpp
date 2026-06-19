@@ -3,6 +3,8 @@
 #include "main.h"
 #include "pendulum.h"
 #include "doublePendulum.h"
+#include "springPendulum.h"
+#include "ropePendulum.h"
 
 const float view_height = 800.0f;
 const float minH = 4.f;
@@ -35,7 +37,8 @@ int main() {
 	std::vector<std::unique_ptr<Animation>>animations;
 	animations.push_back(std::make_unique<Pendulum>());
 	animations.push_back(std::make_unique<DoublePendulum>());
-	animations.push_back(std::make_unique<SpringMass>());
+	animations.push_back(std::make_unique<SpringPendulum>());
+	animations.push_back(std::make_unique<RopePendulum>());
 		
 
 	sf::Clock clock;

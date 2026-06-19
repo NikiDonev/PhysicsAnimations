@@ -75,7 +75,7 @@ void DoublePendulum::Draw(Context& ctx) {
 	if (ImGui::Button("Reset")) Reset();
 
 	float falpha = static_cast<float>(alpha), fbeta = static_cast<float>(beta);
-	if (ImGui::SliderAngle("Alpha", &falpha)) {
+	if (ImGui::SliderAngle("Angle 1", &falpha)) {
 		alpha = static_cast<double>(falpha);
 		alpha_d = 0;
 		alpha_dd = 0;
@@ -83,15 +83,15 @@ void DoublePendulum::Draw(Context& ctx) {
 		beta_dd = 0;
 	}
 	float f_alpha_d = static_cast<float>(alpha_d);
-	if (ImGui::SliderFloat("Alpha_d", &f_alpha_d, -20, 20)) {
+	if (ImGui::SliderFloat("Angular vel 1", &f_alpha_d, -20, 20)) {
 		alpha_d = static_cast<double>(f_alpha_d);
 	}
 	float f_alpha_dd= static_cast<float>(alpha_dd);
-	if (ImGui::SliderFloat("Alpha_dd", &f_alpha_dd, -20, 20)) {
+	if (ImGui::SliderFloat("Angular accel 1", &f_alpha_dd, -20, 20)) {
 		alpha_dd = static_cast<double>(f_alpha_dd);
 	}
 
-	if (ImGui::SliderAngle("Beta", &fbeta)) {
+	if (ImGui::SliderAngle("Angle 2", &fbeta)) {
 		beta = static_cast<double>(fbeta);
 		alpha_d = 0;
 		alpha_dd = 0;
@@ -99,11 +99,11 @@ void DoublePendulum::Draw(Context& ctx) {
 		beta_dd = 0;
 	}
 	float f_beta_d = static_cast<float>(beta_d);
-	if (ImGui::SliderFloat("Beta_d", &f_beta_d, -20, 20)) {
+	if (ImGui::SliderFloat("Angular vel 2", &f_beta_d, -20, 20)) {
 		beta_d = static_cast<double>(f_beta_d);
 	}
 	float f_beta_dd = static_cast<float>(beta_dd);
-	if (ImGui::SliderFloat("Beta_dd", &f_beta_dd, -20, 20)) {
+	if (ImGui::SliderFloat("Angular accel 2", &f_beta_dd, -20, 20)) {
 		beta_dd = static_cast<double>(f_beta_dd);
 	}
 	ImGui::SliderFloat("Length 1", &len1, 0.1f, 5.f, "%.2f m");
